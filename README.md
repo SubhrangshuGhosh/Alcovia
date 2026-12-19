@@ -21,7 +21,6 @@ everywhere; the system clock is never used.
 GET  /tools            -> tool catalog (name, description, JSON schema)
 POST /tools/<name>     -> call a tool with { caller_id, role, args }
 POST /reset            -> restore original dataset and clear the action log
-GET  /                 -> small manual test UI (not part of the spec)
 ```
 
 Tests: `npm test` (Node's built-in test runner, 33 tests).
@@ -76,4 +75,3 @@ curl -X POST http://localhost:3000/tools/get_roadmap \
 - **HTTP status**: tool-level failures return HTTP 200 with
   `{ ok:false, error:{ code, message } }`; only malformed requests / unknown
   tools use 4xx.
-- The test UI at `/` is for manual checking only.
